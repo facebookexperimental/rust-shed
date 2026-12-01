@@ -9,7 +9,6 @@
  */
 
 #![deny(warnings, missing_docs, clippy::all, rustdoc::broken_intra_doc_links)]
-#![feature(never_type)]
 
 //! Crate extending functionality of [`futures`] crate
 

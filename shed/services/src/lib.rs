@@ -9,7 +9,6 @@
  */
 
 #![deny(warnings)]
-#![feature(never_type)]
 
 #[cfg(fbcode_build)]
 #[path = "facebook/native.rs"]

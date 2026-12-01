@@ -9,7 +9,6 @@
  */
 
 #![deny(warnings, missing_docs, clippy::all, rustdoc::broken_intra_doc_links)]
-#![cfg_attr(feature = "impl_never_type", feature(never_type))]
 
 //! # Overview
 //!
