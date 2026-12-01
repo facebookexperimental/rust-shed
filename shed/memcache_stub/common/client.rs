@@ -12,7 +12,6 @@ use std::time::Duration;
 
 use anyhow::Result;
 use bytes::Bytes;
-use fbinit::FacebookInit;
 
 /// Type of value returned from memcache
 pub type MemcacheGetType = Vec<u8>;
@@ -25,7 +24,7 @@ pub struct MemcacheClient;
 
 impl MemcacheClient {
     /// Return a new instance of MemcacheClient.
-    pub fn new(_fb: FacebookInit) -> Result<Self> {
+    pub fn new(_fb: impl Sized) -> Result<Self> {
         Ok(MemcacheClient)
     }
 

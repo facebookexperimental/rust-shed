@@ -15,4 +15,3 @@ path = "lib.rs"
 [dependencies]
 anyhow = "1.0.104"
 bytes = { version = "1.12.1", features = ["serde"] }
-fbinit = { version = "0.2.0", path = "../../fbinit" }
