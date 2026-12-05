@@ -19,5 +19,5 @@ thiserror = "2.0.21"
 
 [dev-dependencies]
 assert_matches = "1.5"
-nonzero_ext = "0.2"
+nonzero_ext = "0.3.0"
 quickcheck = "1.1"
