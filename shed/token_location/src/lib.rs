@@ -89,7 +89,10 @@ impl SourceLocation {
     /// Whether any byte is covered by both `self` & `other`.
     #[inline]
     pub fn overlaps(&self, other: &Self) -> bool {
-        self.start < other.end && other.start < self.end
+        self.start != self.end
+            && other.start != other.end
+            && self.start < other.end
+            && other.start < self.end
     }
 
     /// Returns the range from the start of `self` up to the end of `other`, e.g. to span a node from
@@ -307,6 +310,19 @@ mod tests {
             !loc.overlaps(&SourceLocation::new(5, 8)),
             "adjacent ranges share no bytes"
         );
+    }
+
+    #[test]
+    fn zero_width_location_shares_no_bytes() {
+        let span = SourceLocation::new(0, 2);
+        for offset in [0, 1, 2] {
+            let point = SourceLocation::point(offset);
+            assert_eq!(
+                [point.overlaps(&span), span.overlaps(&point)],
+                [false, false],
+                "a point at offset {offset} shares no bytes in either order",
+            );
+        }
     }
 
     #[test]
