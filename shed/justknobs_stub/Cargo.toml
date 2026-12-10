@@ -15,7 +15,7 @@ name = "justknobs_in_unnitest"
 path = "tests/justknobs_in_unittest.rs"
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 arc-swap = { version = "1.9.4", features = ["weak"] }
 cached_config = { version = "0.1.0", path = "../cached_config" }
 futures = { version = "0.3.34", features = ["async-await", "compat"] }
