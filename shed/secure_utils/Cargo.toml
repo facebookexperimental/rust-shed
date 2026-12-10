@@ -13,7 +13,7 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 anyhow = "1.0.105"
 hex = { version = "0.4.3", features = ["alloc"] }
-libc = "0.2.186"
+libc = "0.2.191"
 openssl = "0.10.80"
 openssl-sys = "0.9.116"
 serde = { version = "1.0.229", features = ["derive", "rc"] }
