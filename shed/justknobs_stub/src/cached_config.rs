@@ -12,6 +12,7 @@
 /// storage.  It's primarily used in tests.
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::OnceLock;
 
 use anyhow::Result;
@@ -31,6 +32,10 @@ use crate::JustKnobs;
 
 static JUST_KNOBS: OnceLock<ArcSwap<JustKnobsInMemory>> = OnceLock::new();
 static JUST_KNOBS_WORKER_STATE: OnceLock<JustKnobsWorkerState> = OnceLock::new();
+/// Held while a snapshot is applied. Whoever applies reads the newest snapshot
+/// under it, so no update can replace a newer snapshot with an older one.
+/// Reads never take it.
+static UPDATE_LOCK: Mutex<()> = Mutex::new(());
 
 #[derive(Serialize, Deserialize)]
 pub struct JustKnobsInMemory(HashMap<String, KnobVal>);
@@ -127,6 +132,8 @@ pub fn init_just_knobs(
     logger: &(impl IntoLogger + Clone),
     config_handle: &ConfigHandle<JustKnobsStruct>,
 ) -> Result<()> {
+    // Guards nothing that a panic could leave half-written.
+    let _update = UPDATE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let just_knobs = config_handle.get();
     let logger = logger.clone();
     debug!(
@@ -152,7 +159,9 @@ async fn wait_and_update() {
         .expect("JustKnob backed by static config source");
     loop {
         match config_watcher.wait_for_next().await {
-            Ok(new_just_knobs) => wait_and_update_iteration(new_just_knobs, &state.logger),
+            // The newest snapshot is applied, which can be newer than the one
+            // that woke the worker.
+            Ok(_) => wait_and_update_iteration(&state.config_handle, &state.logger),
             Err(e) => {
                 error!(
                     state.logger,
@@ -167,7 +176,9 @@ async fn wait_and_update() {
     }
 }
 
-fn wait_and_update_iteration(new_just_knobs: Arc<JustKnobsStruct>, logger: &Logger) {
+fn wait_and_update_iteration(config_handle: &ConfigHandle<JustKnobsStruct>, logger: &Logger) {
+    let _update = UPDATE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let new_just_knobs = config_handle.get();
     debug!(
         logger,
         "Updating JustKnobs to new: {}",
