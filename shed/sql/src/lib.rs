@@ -95,6 +95,15 @@ pub use sql_common::transaction::Transaction;
 #[doc(hidden)]
 pub struct ValueWrapper(pub Value);
 
+/// Renders `comment` as the block comment that prefixes a MySQL query. Any `*/`
+/// or `/*` in it is split with a space, so the comment cannot end early or open a
+/// nested one.
+#[doc(hidden)]
+pub fn sql_comment(comment: &str) -> String {
+    let comment = comment.replace("*/", "* /").replace("/*", "/ *");
+    format!("/* {comment} */")
+}
+
 impl ToSqliteValue for ValueWrapper {
     fn to_sql(&self) -> SqliteResult<ToSqliteOutput<'_>> {
         Ok(match &self.0 {
@@ -467,7 +476,7 @@ macro_rules! _read_query_impl {
                 Connection::Mysql(conn) => {
                     let mut query = mysql_query($( $pname, )* $( $lname, )*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let (res, tel) = conn.read_query(query).map_err(Error::from).await?;
                     // `From`, not a cfg: `queries!` expands in consumer crates that
@@ -532,7 +541,7 @@ macro_rules! _read_query_impl {
                 Transaction::Mysql(ref mut transaction) => {
                     let mut query = mysql_query($( $pname, )* $( $lname, )*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let mut tr = transaction.take()
                         .expect("should be Some before transaction ended");
@@ -691,7 +700,7 @@ macro_rules! _write_query_impl {
                 Connection::Mysql(conn) => {
                     let mut query = mysql_query(values, $( $pname ),*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let res = conn.write_query(query).map_err(Error::from).await?;
                     Ok(res.into())
@@ -729,7 +738,7 @@ macro_rules! _write_query_impl {
                 Transaction::Mysql(ref mut transaction) => {
                     let mut query = mysql_query(values, $( $pname ),*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let mut tr = transaction.take()
                         .expect("should be Some before transaction ended");
@@ -896,7 +905,7 @@ macro_rules! _write_query_impl {
                 Connection::Mysql(conn) => {
                     let mut query = mysql_query($( $pname, )* $( $lname, )*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let res = conn.write_query(query).map_err(Error::from).await?;
                     Ok(res.into())
@@ -930,7 +939,7 @@ macro_rules! _write_query_impl {
                 Transaction::Mysql(ref mut transaction) => {
                     let mut query = mysql_query($( $pname, )* $( $lname, )*);
                     if let Some(comment) = comment {
-                        query.insert_str(0, &format!("/* {} */", comment));
+                        query.insert_str(0, &$crate::sql_comment(comment));
                     }
                     let mut tr = transaction.take()
                         .expect("should be Some before transaction ended");

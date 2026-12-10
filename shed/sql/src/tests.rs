@@ -51,6 +51,38 @@ fn test_binary_literal_sqlite() {
     }
 }
 
+#[test]
+fn test_sql_comment() {
+    assert_eq!(
+        crate::sql_comment("x */ DROP TABLE t; /* y"),
+        "/* x * / DROP TABLE t; / * y */"
+    );
+
+    // Every string of up to 8 characters over `*`, `/` and `x`.
+    let comments = (0..=8u32).flat_map(|len| {
+        (0..3usize.pow(len)).map(move |mut n| {
+            (0..len)
+                .map(|_| {
+                    let c = ['*', '/', 'x'][n % 3];
+                    n /= 3;
+                    c
+                })
+                .collect::<String>()
+        })
+    });
+    for comment in comments {
+        let rendered = crate::sql_comment(&comment);
+        let inner = &rendered[3..rendered.len() - 3];
+        assert!(
+            rendered.starts_with("/* ")
+                && rendered.ends_with(" */")
+                && !inner.contains("*/")
+                && !inner.contains("/*"),
+            "{comment:?} must render as exactly one comment, not {rendered:?}"
+        );
+    }
+}
+
 #[tokio::test]
 #[allow(unused_imports)]
 async fn test_binary_parameters_sqlite() {

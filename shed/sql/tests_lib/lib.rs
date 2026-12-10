@@ -154,6 +154,10 @@ pub async fn test_read_query(conn: Connection, semantics: TestSemantics) {
     );
     let (res, _tel) = TestQuery2::commented_query(&conn, "comment").await.unwrap();
     assert_eq!(res, vec![(44, B)]);
+    let (res, _tel) = TestQuery2::commented_query(&conn, "*/ SELECT 45, NULL UNION ALL /*")
+        .await
+        .unwrap();
+    assert_eq!(res, vec![(44, B)], "the comment cannot add to the query");
     assert_eq!(
         TestQuery6::query(&conn).await.unwrap(),
         vec![(match semantics {
@@ -426,7 +430,7 @@ pub mod mysql_test_lib {
 
         assert_eq!(tel.read_tables().iter().collect::<Vec<_>>(), read_tables);
         assert_eq!(tel.write_tables().iter().collect::<Vec<_>>(), write_tables);
-        assert!(!tel.wait_stats().is_empty());
+        assert_ne!(tel.wait_stats().len(), 0);
     }
 
     pub async fn setup_mysql_test_connection(
