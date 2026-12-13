@@ -14,7 +14,7 @@ license = "MIT OR Apache-2.0"
 path = "lib.rs"
 
 [dependencies]
-byteorder = "1.5"
+byteorder = "1.5.1"
 bytes = { version = "1.12.2", features = ["serde"] }
 tokio-util = { version = "0.7.20", features = ["full"] }
 
