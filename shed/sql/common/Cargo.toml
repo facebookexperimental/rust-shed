@@ -20,7 +20,7 @@ cloned = { version = "0.1.0", path = "../../cloned" }
 futures = { version = "0.3.34", features = ["async-await", "compat"] }
 futures_stats = { version = "0.1.0", path = "../../futures_stats" }
 hex = { version = "0.4.3", features = ["alloc"] }
-itertools = "0.15.0"
+itertools = "0.16.0"
 mysql_async = { version = "0.37.1", features = ["native-tls-tls"] }
 mysql_client_traits = { version = "0.1.0", path = "../mysql_client_traits" }
 mysql_derive = { version = "0.1.0", path = "../derive" }
