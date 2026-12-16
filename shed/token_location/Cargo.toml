@@ -14,7 +14,7 @@ keywords = ["location", "parser", "source", "span"]
 categories = ["parsing"]
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"], optional = true }
+serde = { version = "1.0.230", features = ["derive"], optional = true }
 
 [features]
 default = []

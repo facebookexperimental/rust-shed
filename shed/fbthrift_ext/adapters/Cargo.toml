@@ -22,7 +22,7 @@ either = "1.19.0"
 fbthrift = { version = "0.0.1", git = "https://github.com/facebook/fbthrift.git", branch = "main" }
 ordered-float = { version = "5.5.1", features = ["serde"] }
 paste = "1.0.14"
-serde = { version = "1.0.229", features = ["derive", "rc"] }
+serde = { version = "1.0.230", features = ["derive", "rc"] }
 serde_derive = "1.0.229"
 thiserror = "2.0.21"
 url = "2.5.8"
