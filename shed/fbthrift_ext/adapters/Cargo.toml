@@ -15,7 +15,7 @@ path = "lib.rs"
 
 [dependencies]
 anyhow = "1.0.105"
-bstr = { version = "1.13.1", features = ["serde", "std", "unicode"] }
+bstr = { version = "1.14.0", features = ["serde", "std", "unicode"] }
 camino = { version = "1.2.6", features = ["serde1"] }
 chrono = { version = "0.4.45", features = ["clock", "serde", "std"], default-features = false }
 either = "1.19.0"
