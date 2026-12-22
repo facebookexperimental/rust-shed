@@ -1,0 +1,33 @@
+{
+  "valid": [
+    "valid/minimal.blueprint",
+    "valid/architecture.blueprint",
+    "valid/recursive-schema.blueprint",
+    "valid/all-node-types.blueprint",
+    "valid/nested-containers.blueprint",
+    "valid/all-relationships.blueprint"
+  ],
+  "invalid": [
+    {"path": "invalid/missing-schema.blueprint", "code": 1101, "diagnosticPath": "$schema"},
+    {"path": "invalid/unsupported-version.blueprint", "code": 1103, "diagnosticPath": "$schema"},
+    {"path": "invalid/unknown-field.blueprint", "code": 1102, "diagnosticPath": "nodes.api.color"},
+    {"path": "invalid/invalid-id.blueprint", "code": 1200, "diagnosticPath": "nodes[\"2worker\"]"},
+    {"path": "invalid/unknown-type.blueprint", "code": 1201, "diagnosticPath": "nodes.api.type"},
+    {"path": "invalid/invalid-variant.blueprint", "code": 1202, "diagnosticPath": "nodes.api.variant"},
+    {"path": "invalid/adversarial-variant.blueprint", "code": 1202, "diagnosticPath": "nodes.api.variant"},
+    {"path": "invalid/unknown-attribute.blueprint", "code": 1203, "diagnosticPath": "nodes.api.attributes[0]"},
+    {"path": "invalid/invalid-custom-shape.blueprint", "code": 1204, "diagnosticPath": "nodes.custom.shape"},
+    {"path": "invalid/invalid-custom-icon.blueprint", "code": 1205, "diagnosticPath": "nodes.custom.icon"},
+    {"path": "invalid/missing-reference.blueprint", "code": 1300, "diagnosticPath": "relationships.call-api.to"},
+    {"path": "invalid/missing-member.blueprint", "code": 1301, "diagnosticPath": "relationships.field-reference.from"},
+    {"path": "invalid/member-on-service.blueprint", "code": 1302, "diagnosticPath": "relationships.member-reference.from"},
+    {"path": "invalid/container-cycle.blueprint", "code": 1304, "diagnosticPath": "nodes.inner.children[0]"},
+    {"path": "invalid/multiple-container-parents.blueprint", "code": 1303, "diagnosticPath": "nodes.worker"},
+    {"path": "invalid/invalid-layout-option.blueprint", "code": 1400, "diagnosticPath": "layout.direction"},
+    {"path": "invalid/invalid-node-property.blueprint", "code": 1104, "diagnosticPath": "nodes.api.operations"},
+    {"path": "invalid/field-on-enum.blueprint", "code": 1104, "diagnosticPath": "nodes.state.fields"},
+    {"path": "invalid/empty-field-label.blueprint", "code": 1105, "diagnosticPath": "nodes.schema.fields.value.label"},
+    {"path": "invalid/empty-value-label.blueprint", "code": 1105, "diagnosticPath": "nodes.state.values.ready.label"},
+    {"path": "invalid/empty-operation-label.blueprint", "code": 1105, "diagnosticPath": "nodes.api.operations.call.label"}
+  ]
+}

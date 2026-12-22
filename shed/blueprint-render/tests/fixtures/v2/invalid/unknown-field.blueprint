@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "unknown-field",
+  "title": "Unknown Field",
+  "nodes": {
+    "api": {
+      "type": "service",
+      "label": "API",
+      "color": "red"
+    }
+  },
+  "relationships": {}
+}

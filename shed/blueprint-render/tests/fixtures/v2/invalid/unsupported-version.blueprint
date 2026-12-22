@@ -1,0 +1,7 @@
+{
+  "$schema": "blueprint/v3.0.0",
+  "id": "unsupported-version",
+  "title": "Unsupported Version",
+  "nodes": {},
+  "relationships": {}
+}

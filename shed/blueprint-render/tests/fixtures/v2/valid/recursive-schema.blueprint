@@ -1,0 +1,29 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "recursive-schema",
+  "title": "Recursive Schema",
+  "nodes": {
+    "category": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Category",
+      "fields": {
+        "id": {
+          "dataType": "CategoryId"
+        },
+        "parent-id": {
+          "label": "parent_id",
+          "dataType": "CategoryId"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "category-parent": {
+      "from": "category.parent-id",
+      "to": "category.id",
+      "type": "reference",
+      "label": "parent"
+    }
+  }
+}

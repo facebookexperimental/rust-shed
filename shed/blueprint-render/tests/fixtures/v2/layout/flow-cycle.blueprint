@@ -1,0 +1,19 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "flow-cycle",
+  "title": "Cyclic and Disconnected Flow",
+  "layout": {"mode": "flow", "direction": "LR"},
+  "nodes": {
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"},
+    "c": {"type": "service", "label": "C"},
+    "d": {"type": "service", "label": "Disconnected"},
+    "e": {"type": "queue", "label": "Queue"}
+  },
+  "relationships": {
+    "a-b": {"from": "a", "to": "b", "type": "call"},
+    "b-c": {"from": "b", "to": "c", "type": "call"},
+    "c-a": {"from": "c", "to": "a", "type": "call"},
+    "d-e": {"from": "d", "to": "e", "type": "publish"}
+  }
+}

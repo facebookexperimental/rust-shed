@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "empty-value-label",
+  "title": "Empty Value Label",
+  "nodes": {
+    "state": {
+      "type": "schema",
+      "variant": "enum",
+      "label": "State",
+      "values": {"ready": {"label": ""}}
+    }
+  }
+}

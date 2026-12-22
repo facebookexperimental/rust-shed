@@ -1,0 +1,39 @@
+{
+  "width": 408.0,
+  "height": 384.0,
+  "nodes": {
+    "leaf": {
+      "bounds": {
+        "x": 0.0,
+        "y": 288.0,
+        "width": 180.0,
+        "height": 96.0
+      }
+    },
+    "left": {
+      "bounds": {
+        "x": 0.0,
+        "y": 144.0,
+        "width": 180.0,
+        "height": 96.0
+      }
+    },
+    "right": {
+      "bounds": {
+        "x": 228.0,
+        "y": 144.0,
+        "width": 180.0,
+        "height": 96.0
+      }
+    },
+    "root": {
+      "bounds": {
+        "x": 114.0,
+        "y": 0.0,
+        "width": 180.0,
+        "height": 96.0
+      }
+    }
+  },
+  "notes": []
+}

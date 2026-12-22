@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-custom-shape",
+  "title": "Invalid Custom Shape",
+  "nodes": {
+    "custom": {
+      "type": "custom",
+      "label": "Custom",
+      "shape": "star"
+    }
+  },
+  "relationships": {}
+}

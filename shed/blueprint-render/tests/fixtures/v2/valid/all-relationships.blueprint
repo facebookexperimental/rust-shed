@@ -1,0 +1,53 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "all-relationships",
+  "title": "All Relationship Types",
+  "layout": {
+    "mode": "flow",
+    "direction": "LR"
+  },
+  "nodes": {
+    "client": {"type": "actor", "variant": "client", "label": "Client"},
+    "api": {"type": "service", "variant": "api", "label": "API"},
+    "worker": {"type": "service", "variant": "worker", "label": "Worker"},
+    "queue": {"type": "queue", "label": "Queue"},
+    "database": {"type": "datastore", "variant": "database", "label": "Database"},
+    "contract": {
+      "type": "interface",
+      "variant": "api",
+      "label": "Service Interface",
+      "operations": {"run": {"label": "Run"}}
+    },
+    "event": {"type": "artifact", "variant": "file", "label": "Event"},
+    "record": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Record",
+      "fields": {
+        "id": {"dataType": "RecordId"},
+        "parent-id": {"label": "parent_id", "dataType": "RecordId"}
+      }
+    }
+  },
+  "relationships": {
+    "call": {"from": "client", "to": "api", "type": "call"},
+    "publish": {"from": "api", "to": "queue", "type": "publish"},
+    "consume": {"from": "queue", "to": "worker", "type": "consume"},
+    "read": {"from": "api", "to": "database", "type": "read"},
+    "write": {"from": "worker", "to": "database", "type": "write"},
+    "sync": {
+      "from": "api",
+      "to": "worker",
+      "type": "sync",
+      "bidirectional": true
+    },
+    "depends": {"from": "api", "to": "event", "type": "depends"},
+    "implements": {"from": "api", "to": "contract", "type": "implements"},
+    "emits": {"from": "worker", "to": "event", "type": "emits"},
+    "reference": {
+      "from": "record.parent-id",
+      "to": "record.id",
+      "type": "reference"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "compact-topology",
+  "title": "Compact Topology",
+  "nodes": {
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"},
+    "c": {"type": "service", "label": "C"},
+    "d": {"type": "service", "label": "D"},
+    "e": {"type": "service", "label": "E"},
+    "f": {"type": "service", "label": "F"},
+    "hub": {"type": "gateway", "label": "Hub"},
+    "x": {"type": "artifact", "label": "X"},
+    "y": {"type": "artifact", "label": "Y"}
+  },
+  "relationships": {
+    "hub-a": {"from": "hub", "to": "a", "type": "call"},
+    "hub-b": {"from": "hub", "to": "b", "type": "call"},
+    "hub-c": {"from": "hub", "to": "c", "type": "call"},
+    "hub-d": {"from": "hub", "to": "d", "type": "call"}
+  }
+}

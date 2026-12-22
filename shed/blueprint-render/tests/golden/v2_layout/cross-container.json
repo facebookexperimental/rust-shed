@@ -1,0 +1,90 @@
+{
+  "width": 1036.513671875,
+  "height": 660.0,
+  "nodes": {
+    "api": {
+      "bounds": {
+        "x": 828.513671875,
+        "y": 44.0,
+        "width": 180.0,
+        "height": 96.0
+      },
+      "parent": "backend"
+    },
+    "backend": {
+      "bounds": {
+        "x": 728.763671875,
+        "y": 0.0,
+        "width": 307.75,
+        "height": 484.0
+      }
+    },
+    "client": {
+      "bounds": {
+        "x": 258.3818359375,
+        "y": 532.0,
+        "width": 164.0,
+        "height": 128.0
+      }
+    },
+    "database": {
+      "bounds": {
+        "x": 759.763671875,
+        "y": 344.0,
+        "width": 190.0,
+        "height": 112.0
+      },
+      "parent": "backend"
+    },
+    "frontend": {
+      "bounds": {
+        "x": 0.0,
+        "y": 150.0,
+        "width": 680.763671875,
+        "height": 184.0
+      }
+    },
+    "session": {
+      "bounds": {
+        "x": 462.763671875,
+        "y": 194.0,
+        "width": 190.0,
+        "height": 112.0
+      },
+      "parent": "frontend"
+    },
+    "web": {
+      "bounds": {
+        "x": 28.0,
+        "y": 202.0,
+        "width": 180.0,
+        "height": 96.0
+      },
+      "parent": "frontend"
+    },
+    "worker": {
+      "bounds": {
+        "x": 756.763671875,
+        "y": 188.0,
+        "width": 196.0,
+        "height": 108.0
+      },
+      "parent": "backend"
+    }
+  },
+  "notes": [
+    {
+      "owner": "web",
+      "index": 0,
+      "lines": [
+        "Terminates browser sessions"
+      ],
+      "bounds": {
+        "x": 224.0,
+        "y": 202.0,
+        "width": 190.763671875,
+        "height": 42.0
+      }
+    }
+  ]
+}

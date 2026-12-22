@@ -8,6 +8,7 @@ members = [
   "shed/ascii_ext",
   "shed/async_once_cell",
   "shed/async_process_traits",
+  "shed/blueprint-render",
   "shed/borrowed",
   "shed/bounded_traversal",
   "shed/buffered_weighted",

@@ -1,0 +1,14 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-custom-icon",
+  "title": "Invalid Custom Icon",
+  "nodes": {
+    "custom": {
+      "type": "custom",
+      "label": "Custom",
+      "shape": "rectangle",
+      "icon": "not-an-icon"
+    }
+  },
+  "relationships": {}
+}

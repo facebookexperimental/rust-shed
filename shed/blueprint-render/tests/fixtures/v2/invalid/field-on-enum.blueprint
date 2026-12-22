@@ -1,0 +1,14 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "field-on-enum",
+  "title": "Field on Enum",
+  "nodes": {
+    "state": {
+      "type": "schema",
+      "variant": "enum",
+      "label": "State",
+      "fields": {}
+    }
+  },
+  "relationships": {}
+}

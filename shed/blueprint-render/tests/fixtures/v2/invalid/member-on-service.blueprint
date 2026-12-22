@@ -1,0 +1,18 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "member-on-service",
+  "title": "Member on Service",
+  "nodes": {
+    "api": {
+      "type": "service",
+      "label": "API"
+    }
+  },
+  "relationships": {
+    "member-reference": {
+      "from": "api.operation",
+      "to": "api",
+      "type": "reference"
+    }
+  }
+}

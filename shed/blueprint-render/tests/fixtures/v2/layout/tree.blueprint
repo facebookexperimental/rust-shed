@@ -1,0 +1,17 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "tree",
+  "title": "Tree",
+  "layout": {"mode": "tree", "root": "root"},
+  "nodes": {
+    "root": {"type": "service", "label": "Root"},
+    "left": {"type": "service", "label": "Left"},
+    "right": {"type": "service", "label": "Right"},
+    "leaf": {"type": "service", "label": "Leaf"}
+  },
+  "relationships": {
+    "root-left": {"from": "root", "to": "left", "type": "call"},
+    "root-right": {"from": "root", "to": "right", "type": "call"},
+    "left-leaf": {"from": "left", "to": "leaf", "type": "call"}
+  }
+}

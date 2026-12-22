@@ -1,0 +1,18 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "radial",
+  "title": "Radial",
+  "layout": {"mode": "radial", "root": "hub"},
+  "nodes": {
+    "hub": {"type": "gateway", "label": "Hub"},
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"},
+    "c": {"type": "service", "label": "C"},
+    "isolated": {"type": "artifact", "label": "Isolated"}
+  },
+  "relationships": {
+    "hub-a": {"from": "hub", "to": "a", "type": "call"},
+    "hub-b": {"from": "hub", "to": "b", "type": "call"},
+    "hub-c": {"from": "hub", "to": "c", "type": "call"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "tree-shared-child",
+  "title": "Tree Shared Child",
+  "layout": {"mode": "tree"},
+  "nodes": {
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"},
+    "child": {"type": "service", "label": "Child"}
+  },
+  "relationships": {
+    "a-child": {"from": "a", "to": "child", "type": "call"},
+    "b-child": {"from": "b", "to": "child", "type": "call"}
+  }
+}

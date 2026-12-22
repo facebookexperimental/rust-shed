@@ -1,0 +1,11 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-layout-option",
+  "title": "Invalid Layout Option",
+  "layout": {
+    "mode": "compact",
+    "direction": "LR"
+  },
+  "nodes": {},
+  "relationships": {}
+}

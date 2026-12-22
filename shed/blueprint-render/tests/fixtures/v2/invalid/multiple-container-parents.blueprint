@@ -1,0 +1,23 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "multiple-container-parents",
+  "title": "Multiple Container Parents",
+  "nodes": {
+    "first": {
+      "type": "container",
+      "label": "First",
+      "children": ["worker"]
+    },
+    "second": {
+      "type": "container",
+      "label": "Second",
+      "children": ["worker"]
+    },
+    "worker": {
+      "type": "service",
+      "variant": "worker",
+      "label": "Worker"
+    }
+  },
+  "relationships": {}
+}

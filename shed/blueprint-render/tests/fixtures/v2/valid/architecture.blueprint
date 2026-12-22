@@ -1,0 +1,82 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "checkout-system",
+  "title": "Checkout System",
+  "colorScheme": "light",
+  "layout": {
+    "mode": "compact",
+    "spacing": "normal"
+  },
+  "nodes": {
+    "customer": {
+      "type": "actor",
+      "variant": "person",
+      "label": "Customer"
+    },
+    "checkout": {
+      "type": "container",
+      "variant": "system",
+      "label": "Checkout",
+      "children": ["gateway", "api", "jobs", "order-events", "orders"],
+      "layout": {
+        "mode": "flow",
+        "direction": "LR",
+        "spacing": "normal"
+      }
+    },
+    "gateway": {
+      "type": "gateway",
+      "variant": "load-balancer",
+      "label": "Checkout Gateway"
+    },
+    "api": {
+      "type": "service",
+      "variant": "api",
+      "label": "Checkout API",
+      "notes": ["Validates requests before publishing work"]
+    },
+    "jobs": {
+      "type": "service",
+      "variant": "worker",
+      "label": "Checkout Workers",
+      "multiple": true
+    },
+    "order-events": {
+      "type": "queue",
+      "label": "Order Events"
+    },
+    "orders": {
+      "type": "datastore",
+      "variant": "database",
+      "label": "Orders"
+    }
+  },
+  "relationships": {
+    "customer-checkout": {
+      "from": "customer",
+      "to": "gateway",
+      "type": "call",
+      "label": "HTTPS"
+    },
+    "gateway-api": {
+      "from": "gateway",
+      "to": "api",
+      "type": "call"
+    },
+    "api-events": {
+      "from": "api",
+      "to": "order-events",
+      "type": "publish"
+    },
+    "events-workers": {
+      "from": "order-events",
+      "to": "jobs",
+      "type": "consume"
+    },
+    "workers-orders": {
+      "from": "jobs",
+      "to": "orders",
+      "type": "write"
+    }
+  }
+}

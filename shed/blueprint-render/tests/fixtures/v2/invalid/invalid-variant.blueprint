@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-variant",
+  "title": "Invalid Variant",
+  "nodes": {
+    "api": {
+      "type": "service",
+      "variant": "database",
+      "label": "API"
+    }
+  },
+  "relationships": {}
+}

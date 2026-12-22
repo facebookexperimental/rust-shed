@@ -1,0 +1,16 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "flow-tb",
+  "title": "Top-to-bottom Flow",
+  "layout": {"mode": "flow", "direction": "TB"},
+  "nodes": {
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"},
+    "c": {"type": "service", "label": "C"}
+  },
+  "relationships": {
+    "a-b": {"from": "a", "to": "b", "type": "call"},
+    "b-c": {"from": "b", "to": "c", "type": "call"},
+    "self": {"from": "c", "to": "c", "type": "call"}
+  }
+}

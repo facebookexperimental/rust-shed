@@ -1,0 +1,12 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "unknown-type",
+  "title": "Unknown Type",
+  "nodes": {
+    "api": {
+      "type": "microservice",
+      "label": "API"
+    }
+  },
+  "relationships": {}
+}

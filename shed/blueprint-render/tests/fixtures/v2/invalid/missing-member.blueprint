@@ -1,0 +1,20 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "missing-member",
+  "title": "Missing Member",
+  "nodes": {
+    "record": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Record",
+      "fields": {}
+    }
+  },
+  "relationships": {
+    "field-reference": {
+      "from": "record.missing",
+      "to": "record",
+      "type": "reference"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "width": 530.0,
+  "height": 256.0,
+  "nodes": {
+    "api": {
+      "bounds": {
+        "x": 56.0,
+        "y": 96.0,
+        "width": 180.0,
+        "height": 96.0
+      },
+      "parent": "region"
+    },
+    "database": {
+      "bounds": {
+        "x": 284.0,
+        "y": 88.0,
+        "width": 190.0,
+        "height": 112.0
+      },
+      "parent": "region"
+    },
+    "platform": {
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 530.0,
+        "height": 256.0
+      }
+    },
+    "region": {
+      "bounds": {
+        "x": 28.0,
+        "y": 44.0,
+        "width": 474.0,
+        "height": 184.0
+      },
+      "parent": "platform"
+    }
+  },
+  "notes": []
+}

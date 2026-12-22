@@ -1,0 +1,81 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "light-text-stress",
+  "title": "Blueprint V2 Light Text Stress",
+  "colorScheme": "light",
+  "layout": {"mode": "grid", "spacing": "normal"},
+  "nodes": {
+    "actor-wrapped": {
+      "type": "actor",
+      "variant": "external",
+      "label": "External Customer Support Administrator"
+    },
+    "actor-unbroken": {
+      "type": "actor",
+      "variant": "client",
+      "label": "MerchantReconciliationClient"
+    },
+    "service-horizontal": {
+      "type": "service",
+      "variant": "api",
+      "label": "Merchant Transaction Reconciliation Service"
+    },
+    "gateway-wrapped": {
+      "type": "gateway",
+      "variant": "load-balancer",
+      "label": "Global Payments Traffic Gateway"
+    },
+    "decision-wrapped": {
+      "type": "decision",
+      "label": "Should this transaction require additional review?"
+    },
+    "datastore-horizontal": {
+      "type": "datastore",
+      "variant": "database",
+      "label": "MerchantTransactionLedger"
+    },
+    "artifact-wrapped": {
+      "type": "artifact",
+      "variant": "configuration",
+      "label": "Cross-region routing configuration"
+    },
+    "schema-long": {
+      "type": "schema",
+      "variant": "record",
+      "label": "International Merchant Settlement Instruction",
+      "fields": {
+        "merchant-account-identifier": {
+          "label": "merchant_account_identifier",
+          "dataType": "GloballyUniqueMerchantAccountIdentifier"
+        },
+        "settlement-destination": {
+          "label": "settlement_destination",
+          "dataType": "CrossBorderSettlementDestination"
+        }
+      }
+    },
+    "interface-long": {
+      "type": "interface",
+      "variant": "api",
+      "label": "Merchant Reconciliation Administration API",
+      "operations": {
+        "reconcile-international-transactions": {
+          "label": "Reconcile International Transactions"
+        },
+        "generate-compliance-report": {
+          "label": "Generate Compliance Report"
+        }
+      }
+    },
+    "custom-note": {
+      "type": "custom",
+      "label": "Custom system with a long attached note",
+      "shape": "rounded-rectangle",
+      "icon": "settings",
+      "notes": [
+        "This deliberately long note verifies wrapping, vertical growth, and clear attachment to its owner."
+      ]
+    }
+  },
+  "relationships": {}
+}

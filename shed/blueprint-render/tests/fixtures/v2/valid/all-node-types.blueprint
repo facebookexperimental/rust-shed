@@ -1,0 +1,40 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "all-node-types",
+  "title": "All Node Types",
+  "layout": {
+    "mode": "grid",
+    "spacing": "normal"
+  },
+  "nodes": {
+    "actor": {"type": "actor", "variant": "person", "label": "Customer"},
+    "service": {"type": "service", "variant": "api", "label": "Checkout API"},
+    "operation": {"type": "operation", "variant": "process", "label": "Validate Order"},
+    "datastore": {"type": "datastore", "variant": "database", "label": "Orders"},
+    "queue": {"type": "queue", "label": "Order Events"},
+    "gateway": {"type": "gateway", "variant": "proxy", "label": "API Gateway"},
+    "artifact": {"type": "artifact", "variant": "file", "label": "Invoice"},
+    "container": {"type": "container", "variant": "domain", "label": "Payments"},
+    "decision": {"type": "decision", "label": "Payment valid?"},
+    "schema": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Payment Request",
+      "fields": {
+        "account": {"dataType": "AccountId"},
+        "amount": {"dataType": "Money"}
+      }
+    },
+    "interface": {
+      "type": "interface",
+      "variant": "api",
+      "label": "Payments API",
+      "operations": {
+        "authorize": {"label": "Authorize"},
+        "capture": {"label": "Capture"}
+      }
+    },
+    "custom": {"type": "custom", "label": "Legacy System", "shape": "circle", "icon": "settings"}
+  },
+  "relationships": {}
+}

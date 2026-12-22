@@ -1,0 +1,19 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "missing-reference",
+  "title": "Missing Reference",
+  "nodes": {
+    "client": {
+      "type": "actor",
+      "variant": "client",
+      "label": "Client"
+    }
+  },
+  "relationships": {
+    "call-api": {
+      "from": "client",
+      "to": "api",
+      "type": "call"
+    }
+  }
+}

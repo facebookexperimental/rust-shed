@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-node-property",
+  "title": "Invalid Node Property",
+  "nodes": {
+    "api": {
+      "type": "service",
+      "label": "API",
+      "operations": {}
+    }
+  },
+  "relationships": {}
+}

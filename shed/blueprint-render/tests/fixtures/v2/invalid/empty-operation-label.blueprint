@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "empty-operation-label",
+  "title": "Empty Operation Label",
+  "nodes": {
+    "api": {
+      "type": "interface",
+      "variant": "api",
+      "label": "API",
+      "operations": {"call": {"label": "\t"}}
+    }
+  }
+}

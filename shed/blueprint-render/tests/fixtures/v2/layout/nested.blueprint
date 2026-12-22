@@ -1,0 +1,22 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "nested",
+  "title": "Nested Containers",
+  "nodes": {
+    "platform": {
+      "type": "container",
+      "label": "Platform",
+      "children": ["region"],
+      "layout": {"mode": "compact"}
+    },
+    "region": {
+      "type": "container",
+      "label": "Region",
+      "children": ["api", "database"],
+      "layout": {"mode": "grid"}
+    },
+    "api": {"type": "service", "label": "API"},
+    "database": {"type": "datastore", "label": "Database"}
+  },
+  "relationships": {}
+}

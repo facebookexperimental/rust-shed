@@ -1,0 +1,18 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "container-cycle",
+  "title": "Container Cycle",
+  "nodes": {
+    "outer": {
+      "type": "container",
+      "label": "Outer",
+      "children": ["inner"]
+    },
+    "inner": {
+      "type": "container",
+      "label": "Inner",
+      "children": ["outer"]
+    }
+  },
+  "relationships": {}
+}

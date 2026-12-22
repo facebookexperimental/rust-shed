@@ -1,0 +1,50 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "cross-container",
+  "title": "Cross-container Relationships",
+  "layout": {"mode": "compact", "spacing": "normal"},
+  "nodes": {
+    "client": {"type": "actor", "variant": "external", "label": "Client"},
+    "frontend": {
+      "type": "container",
+      "variant": "system",
+      "label": "Frontend",
+      "children": ["web", "session"],
+      "layout": {"mode": "grid"}
+    },
+    "web": {
+      "type": "service",
+      "variant": "api",
+      "label": "Web Application",
+      "notes": ["Terminates browser sessions"]
+    },
+    "session": {"type": "datastore", "variant": "cache", "label": "Session Cache"},
+    "backend": {
+      "type": "container",
+      "variant": "system",
+      "label": "Backend",
+      "children": ["api", "worker", "database"],
+      "layout": {"mode": "flow", "direction": "TB"}
+    },
+    "api": {"type": "service", "variant": "api", "label": "Backend API"},
+    "worker": {
+      "type": "service",
+      "variant": "worker",
+      "label": "Background Workers",
+      "multiple": true
+    },
+    "database": {
+      "type": "datastore",
+      "variant": "database",
+      "label": "Primary Database"
+    }
+  },
+  "relationships": {
+    "client-web": {"from": "client", "to": "web", "type": "call"},
+    "web-session": {"from": "web", "to": "session", "type": "read"},
+    "web-api": {"from": "web", "to": "api", "type": "call", "label": "HTTPS"},
+    "api-worker": {"from": "api", "to": "worker", "type": "publish"},
+    "worker-database": {"from": "worker", "to": "database", "type": "write"},
+    "api-database": {"from": "api", "to": "database", "type": "read"}
+  }
+}

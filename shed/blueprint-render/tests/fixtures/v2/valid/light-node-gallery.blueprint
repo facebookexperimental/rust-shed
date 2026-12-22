@@ -1,0 +1,188 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "light-node-gallery",
+  "title": "Blueprint V2 Light Node Gallery",
+  "colorScheme": "light",
+  "layout": {"mode": "grid", "spacing": "loose"},
+  "nodes": {
+    "architecture-section": {
+      "type": "container",
+      "variant": "domain",
+      "label": "Architecture Variants",
+      "children": [
+        "actor-person", "actor-team", "actor-client", "actor-external",
+        "service-api", "service-worker", "service-scheduler", "service-function",
+        "datastore-database", "datastore-cache", "datastore-object-store", "datastore-index",
+        "gateway-load-balancer", "gateway-proxy", "gateway-router",
+        "artifact-file", "artifact-package", "artifact-model", "artifact-configuration"
+      ],
+      "layout": {"mode": "grid", "spacing": "tight"}
+    },
+    "actor-person": {"type": "actor", "variant": "person", "label": "Customer"},
+    "actor-team": {"type": "actor", "variant": "team", "label": "Payments Team"},
+    "actor-client": {"type": "actor", "variant": "client", "label": "Mobile Client"},
+    "actor-external": {
+      "type": "actor",
+      "variant": "external",
+      "label": "External Partner",
+      "notes": ["Outside the trust boundary"]
+    },
+    "service-api": {"type": "service", "variant": "api", "label": "Checkout API"},
+    "service-worker": {"type": "service", "variant": "worker", "label": "Workers", "multiple": true},
+    "service-scheduler": {"type": "service", "variant": "scheduler", "label": "Nightly Scheduler"},
+    "service-function": {"type": "service", "variant": "function", "label": "Fraud Function"},
+    "datastore-database": {"type": "datastore", "variant": "database", "label": "Orders Database"},
+    "datastore-cache": {
+      "type": "datastore",
+      "variant": "cache",
+      "label": "Session Cache",
+      "notes": ["Five-minute session TTL"]
+    },
+    "datastore-object-store": {"type": "datastore", "variant": "object-store", "label": "Invoice Objects"},
+    "datastore-index": {"type": "datastore", "variant": "index", "label": "Search Index"},
+    "gateway-load-balancer": {"type": "gateway", "variant": "load-balancer", "label": "Load Balancer"},
+    "gateway-proxy": {"type": "gateway", "variant": "proxy", "label": "Security Proxy"},
+    "gateway-router": {"type": "gateway", "variant": "router", "label": "Edge Router"},
+    "artifact-file": {"type": "artifact", "variant": "file", "label": "Invoice PDF"},
+    "artifact-package": {"type": "artifact", "variant": "package", "label": "Release Package"},
+    "artifact-model": {"type": "artifact", "variant": "model", "label": "Fraud Model"},
+    "artifact-configuration": {"type": "artifact", "variant": "configuration", "label": "Routing Config"},
+
+    "states-section": {
+      "type": "container",
+      "variant": "domain",
+      "label": "Flow, Attributes, and Multiplicity",
+      "children": [
+        "operation-process", "operation-transform", "queue", "decision",
+        "attribute-experimental", "attribute-deprecated", "attribute-warning", "attribute-error",
+        "multiple-datastore", "long-label-service"
+      ],
+      "layout": {"mode": "grid", "spacing": "tight"}
+    },
+    "operation-process": {"type": "operation", "variant": "process", "label": "Authorize Payment"},
+    "operation-transform": {"type": "operation", "variant": "transform", "label": "Normalize Currency"},
+    "queue": {"type": "queue", "label": "Order Events"},
+    "decision": {"type": "decision", "label": "Payment valid?"},
+    "attribute-experimental": {"type": "service", "label": "Experimental", "attributes": ["experimental"]},
+    "attribute-deprecated": {"type": "service", "label": "Deprecated", "attributes": ["deprecated"]},
+    "attribute-warning": {"type": "service", "label": "Warning", "attributes": ["warning"]},
+    "attribute-error": {"type": "service", "label": "Error", "attributes": ["error"]},
+    "multiple-datastore": {"type": "datastore", "variant": "database", "label": "Database Shards", "multiple": true},
+    "long-label-service": {
+      "type": "service",
+      "variant": "api",
+      "label": "Merchant Transaction Reconciliation Service"
+    },
+
+    "compound-section": {
+      "type": "container",
+      "variant": "domain",
+      "label": "Schemas and Interfaces",
+      "children": [
+        "schema-record", "schema-event", "schema-table", "schema-enum", "schema-empty",
+        "interface-api", "interface-protocol", "interface-trait", "interface-empty"
+      ],
+      "layout": {"mode": "grid", "spacing": "tight"}
+    },
+    "schema-record": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Payment Request",
+      "fields": {
+        "account": {"dataType": "AccountId"},
+        "amount": {"dataType": "Money"},
+        "merchant": {"dataType": "MerchantId"}
+      }
+    },
+    "schema-event": {
+      "type": "schema",
+      "variant": "event",
+      "label": "Payment Authorized",
+      "fields": {
+        "payment-id": {"label": "payment_id", "dataType": "PaymentId"},
+        "authorized-at": {"label": "authorized_at", "dataType": "Timestamp"}
+      }
+    },
+    "schema-table": {
+      "type": "schema",
+      "variant": "table",
+      "label": "Payments Table",
+      "fields": {
+        "id": {"dataType": "BIGINT"},
+        "state": {"dataType": "PaymentState"}
+      }
+    },
+    "schema-enum": {
+      "type": "schema",
+      "variant": "enum",
+      "label": "Payment State",
+      "values": {
+        "pending": {"label": "Pending"},
+        "authorized": {"label": "Authorized"},
+        "captured": {"label": "Captured"}
+      }
+    },
+    "schema-empty": {"type": "schema", "variant": "record", "label": "Empty Schema"},
+    "interface-api": {
+      "type": "interface",
+      "variant": "api",
+      "label": "Payments API",
+      "operations": {
+        "authorize": {"label": "Authorize"},
+        "capture": {"label": "Capture"}
+      }
+    },
+    "interface-protocol": {
+      "type": "interface",
+      "variant": "protocol",
+      "label": "Payment Protocol",
+      "operations": {"exchange": {"label": "Exchange"}}
+    },
+    "interface-trait": {
+      "type": "interface",
+      "variant": "trait",
+      "label": "Refundable",
+      "operations": {"refund": {"label": "Refund"}}
+    },
+    "interface-empty": {"type": "interface", "variant": "api", "label": "Empty Interface"},
+
+    "container-section": {
+      "type": "container",
+      "variant": "domain",
+      "label": "Container Variants",
+      "children": ["container-domain", "container-system", "container-cluster", "container-network"],
+      "layout": {"mode": "grid", "spacing": "tight"}
+    },
+    "container-domain": {"type": "container", "variant": "domain", "label": "Payments Domain"},
+    "container-system": {"type": "container", "variant": "system", "label": "Checkout System"},
+    "container-cluster": {"type": "container", "variant": "cluster", "label": "Worker Cluster"},
+    "container-network": {"type": "container", "variant": "network", "label": "Private Network"},
+
+    "custom-section": {
+      "type": "container",
+      "variant": "domain",
+      "label": "Custom Shapes",
+      "children": [
+        "custom-rectangle", "custom-rounded", "custom-circle", "custom-diamond", "custom-hexagon",
+        "custom-cylinder", "custom-document", "custom-parallelogram", "custom-chevron"
+      ],
+      "layout": {"mode": "grid", "spacing": "tight"}
+    },
+    "custom-rectangle": {"type": "custom", "label": "Rectangle", "shape": "rectangle", "icon": "box"},
+    "custom-rounded": {"type": "custom", "label": "Rounded", "shape": "rounded-rectangle", "icon": "box"},
+    "custom-circle": {"type": "custom", "label": "Circle", "shape": "circle", "icon": "settings"},
+    "custom-diamond": {"type": "custom", "label": "Diamond", "shape": "diamond", "icon": "help-circle"},
+    "custom-hexagon": {"type": "custom", "label": "Hexagon", "shape": "hexagon", "icon": "shield"},
+    "custom-cylinder": {"type": "custom", "label": "Cylinder", "shape": "cylinder", "icon": "database"},
+    "custom-document": {"type": "custom", "label": "Document", "shape": "document", "icon": "file-text"},
+    "custom-parallelogram": {"type": "custom", "label": "Parallelogram", "shape": "parallelogram", "icon": "arrow-right-left"},
+    "custom-chevron": {
+      "type": "custom",
+      "label": "Chevron",
+      "shape": "chevron",
+      "icon": "play",
+      "notes": ["Attached note on a custom shape"]
+    }
+  },
+  "relationships": {}
+}

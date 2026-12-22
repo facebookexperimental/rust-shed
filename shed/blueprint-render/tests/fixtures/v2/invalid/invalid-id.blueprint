@@ -1,0 +1,12 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "invalid-id",
+  "title": "Invalid ID",
+  "nodes": {
+    "2worker": {
+      "type": "service",
+      "label": "Worker"
+    }
+  },
+  "relationships": {}
+}

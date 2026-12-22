@@ -1,0 +1,13 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "empty-field-label",
+  "title": "Empty Field Label",
+  "nodes": {
+    "schema": {
+      "type": "schema",
+      "variant": "record",
+      "label": "Schema",
+      "fields": {"value": {"label": "   "}}
+    }
+  }
+}

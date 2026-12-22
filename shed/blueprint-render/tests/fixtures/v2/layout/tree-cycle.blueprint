@@ -1,0 +1,14 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "tree-cycle",
+  "title": "Tree Cycle",
+  "layout": {"mode": "tree"},
+  "nodes": {
+    "a": {"type": "service", "label": "A"},
+    "b": {"type": "service", "label": "B"}
+  },
+  "relationships": {
+    "a-b": {"from": "a", "to": "b", "type": "call"},
+    "b-a": {"from": "b", "to": "a", "type": "call"}
+  }
+}

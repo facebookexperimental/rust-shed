@@ -1,0 +1,53 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "nested-containers",
+  "title": "Nested Containers",
+  "nodes": {
+    "platform": {
+      "type": "container",
+      "variant": "system",
+      "label": "Platform",
+      "children": ["region"],
+      "layout": {"mode": "compact"}
+    },
+    "region": {
+      "type": "container",
+      "variant": "network",
+      "label": "Region",
+      "children": ["api", "database"],
+      "layout": {"mode": "flow", "direction": "TB"}
+    },
+    "api": {
+      "type": "service",
+      "variant": "api",
+      "label": "API"
+    },
+    "database": {
+      "type": "datastore",
+      "variant": "database",
+      "label": "Database"
+    },
+    "external-client": {
+      "type": "actor",
+      "variant": "external",
+      "label": "External Client"
+    }
+  },
+  "relationships": {
+    "client-platform": {
+      "from": "external-client",
+      "to": "platform",
+      "type": "call"
+    },
+    "client-api": {
+      "from": "external-client",
+      "to": "api",
+      "type": "call"
+    },
+    "api-database": {
+      "from": "api",
+      "to": "database",
+      "type": "read"
+    }
+  }
+}

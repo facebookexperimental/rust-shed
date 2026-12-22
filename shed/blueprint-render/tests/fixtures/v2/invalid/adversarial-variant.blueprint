@@ -1,0 +1,12 @@
+{
+  "$schema": "blueprint/v2.0.0",
+  "id": "adversarial-variant",
+  "title": "Adversarial Variant",
+  "nodes": {
+    "api": {
+      "type": "service",
+      "variant": "unsupported schema version",
+      "label": "API"
+    }
+  }
+}
