@@ -38,7 +38,9 @@ impl FileSource {
 impl Source for FileSource {
     fn config_for_path(&self, path: &str) -> Result<Entity> {
         let path = {
-            let mut path_with_extension = path.to_owned();
+            // Configerator paths may start with `/`, which `join` would read as
+            // an absolute path outside `directory`.
+            let mut path_with_extension = path.trim_start_matches('/').to_owned();
             if let Some(extension) = &self.extension {
                 path_with_extension.push_str(extension);
             }
