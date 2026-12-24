@@ -26,7 +26,7 @@ slog-term = "2.9.2"
 [dev-dependencies]
 rand = "0.10.3"
 regex = "1.13.2"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 nix = { version = "0.32.0", features = ["dir", "event", "hostname", "inotify", "ioctl", "mman", "mount", "net", "poll", "pthread", "ptrace", "reboot", "resource", "sched", "signal", "term", "time", "user", "zerocopy"] }

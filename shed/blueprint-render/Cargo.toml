@@ -18,7 +18,7 @@ layout-rs = "0.1.3"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 serde_path_to_error = "0.1.20"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 wasm-bindgen = { version = "0.2.130", optional = true }
 
 [features]

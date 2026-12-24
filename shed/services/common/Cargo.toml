@@ -17,7 +17,7 @@ path = "lib.rs"
 [dependencies]
 anyhow = "1.0.105"
 cxx = "1.0.194"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fbcode_build)"]}

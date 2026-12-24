@@ -13,7 +13,7 @@ license = "MIT OR Apache-2.0"
 either = "1.19.0"
 futures = { version = "0.3.34", features = ["async-await", "compat"] }
 smallvec = { version = "1.16.7", features = ["const_generics", "impl_bincode", "serde", "specialization", "union", "write"] }
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 
 [dev-dependencies]
 anyhow = "1.0.105"
