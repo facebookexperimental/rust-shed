@@ -513,6 +513,9 @@ where
         // Stack for iterative recursion.  This is a SmallVec so that it
         // doesn't normally require an allocation unless the tree is
         // particularly deep.  32 stack frames are currently around 2KB.
+        #[cfg(bounded_traversal_smallvec_v2)]
+        let mut stack = SmallVec::<Frame, 32>::new();
+        #[cfg(not(bounded_traversal_smallvec_v2))]
         let mut stack = SmallVec::<[Frame; 32]>::new();
 
         // Set to a child index when a node completes and control is passed

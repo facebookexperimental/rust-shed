@@ -12,7 +12,7 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 either = "1.19.0"
 futures = { version = "0.3.34", features = ["async-await", "compat"] }
-smallvec = { version = "1.16.7", features = ["const_generics", "impl_bincode", "serde", "specialization", "union", "write"] }
+smallvec = { version = "1.16.7", features = ["const_generics", "impl_bincode", "serde", "union", "write"] }
 thiserror = "2.0.24"
 
 [dev-dependencies]
@@ -24,3 +24,6 @@ pretty_assertions = { version = "1.4.1", features = ["alloc"], default-features 
 quickcheck = "1.1"
 quickcheck_async = "0.1.1"
 tokio = { version = "1.55.0", features = ["full", "test-util", "tracing"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(bounded_traversal_smallvec_v2)"]}
