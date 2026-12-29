@@ -47,7 +47,7 @@ path = "test/tuple_struct_test.rs"
 
 [dependencies]
 anyhow = "1.0.105"
-async-trait = "0.1.92"
+async-trait = "0.1.95"
 facet_proc_macros = { version = "0.1.0", path = "proc_macros" }
 futures = { version = "0.3.34", features = ["async-await", "compat"] }
 thiserror = "2.0.27"
