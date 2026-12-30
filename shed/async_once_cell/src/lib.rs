@@ -263,6 +263,11 @@ mod test {
             let aoc: AsyncOnceCell<i32> = AsyncOnceCell::new();
             let delay1 = Duration::from_millis(rand::random_range(0..100));
             let delay2 = Duration::from_millis(rand::random_range(0..100));
+            // Keep the real timer path when deadlines can fall in the same tick.
+            let two_ticks = Duration::from_millis(2);
+            if delay1.min(delay2) >= two_ticks && delay1.abs_diff(delay2) >= two_ticks {
+                tokio::time::pause();
+            }
             let count = AtomicUsize::new(0);
             let f = futures::future::join(
                 async {
