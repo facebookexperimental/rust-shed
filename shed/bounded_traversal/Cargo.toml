@@ -23,7 +23,7 @@ maplit = "1.0"
 pretty_assertions = { version = "1.4.1", features = ["alloc"], default-features = false }
 quickcheck = "1.1"
 quickcheck_async = "0.1.1"
-tokio = { version = "1.55.0", features = ["full", "test-util", "tracing"] }
+tokio = { version = "1.55.1", features = ["full", "test-util", "tracing"] }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(bounded_traversal_smallvec_v2)"]}
